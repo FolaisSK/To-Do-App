@@ -4,6 +4,7 @@ import lombok.Data;
 import org.springframework.data.annotation.Id;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Data
 public class Task {
@@ -12,6 +13,6 @@ public class Task {
     private String title;
     private String description;
     private boolean isCompleted;
-    private LocalDateTime createdAt;
-    private LocalDateTime dueAt;
+    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalTime dueAt;
 }
