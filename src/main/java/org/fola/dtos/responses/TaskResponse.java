@@ -11,6 +11,6 @@ public class TaskResponse {
     private String title;
     private String description;
     private boolean isCompleted;
-    private LocalDateTime createdAt;
+    private LocalTime createdAt;
     private String dueAt;
 }

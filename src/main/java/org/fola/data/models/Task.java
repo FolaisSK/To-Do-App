@@ -13,6 +13,6 @@ public class Task {
     private String title;
     private String description;
     private boolean isCompleted;
-    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalTime createdAt = LocalTime.now();
     private LocalTime dueAt;
 }
