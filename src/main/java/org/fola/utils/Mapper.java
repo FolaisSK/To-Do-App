@@ -1,8 +1,11 @@
 package org.fola.utils;
 
 import org.fola.data.models.Task;
+import org.fola.data.models.User;
 import org.fola.dtos.requests.CreateTaskRequest;
+import org.fola.dtos.requests.SignUpRequest;
 import org.fola.dtos.requests.UpdateTaskRequest;
+import org.fola.dtos.responses.SignUpResponse;
 import org.fola.dtos.responses.TaskResponse;
 import org.fola.dtos.responses.UpdateTaskResponse;
 
@@ -35,6 +38,26 @@ public class Mapper {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
         response.setUpdatedAt(request.getUpdatedAt().format(formatter));
         response.setDueAt(request.getDueAt().format(formatter));
+        return response;
+    }
+
+    public static User map(SignUpRequest request){
+        User user = new User();
+        user.setName(request.getName());
+        user.setEmail(request.getEmail());
+        user.setPhoneNumber(request.getPhoneNumber());
+        user.setPassword(request.getPassword());
+        user.setDateRegistered(request.getDateRegistered());
+        return user;
+    }
+
+    public static SignUpResponse map(User user){
+        SignUpResponse response = new SignUpResponse();
+        response.setId(user.getId());
+        response.setName(user.getName());
+        response.setEmail(user.getEmail());
+        response.setPhoneNumber(user.getPhoneNumber());
+        response.setDateRegistered(user.getDateRegistered());
         return response;
     }
 }
