@@ -49,7 +49,7 @@ public class ToDoServiceTest {
         taskResponse = taskManager.createTask(createTaskRequest);
 
         Optional<Task> task = taskRepository.findByTitle(taskResponse.getTitle());
-
+        assertTrue(task.isPresent());
         assertFalse(task.get().isCompleted());
         assertEquals("Learn Java", task.get().getTitle());
         assertEquals("16:00", String.valueOf(task.get().getDueAt()));

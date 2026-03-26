@@ -11,8 +11,8 @@ import java.time.format.DateTimeFormatter;
 public class Mapper {
     public static Task map(CreateTaskRequest request){
         Task task = new Task();
-        task.setTitle(request.getTitle());
-        task.setDescription(request.getDescription());
+        task.setTitle(request.getTitle().trim());
+        task.setDescription(request.getDescription().trim());
         task.setDueAt(request.getDueAt());
         return task;
     }
@@ -25,7 +25,7 @@ public class Mapper {
         response.setCompleted(task.isCompleted());
         response.setCreatedAt(task.getCreatedAt());
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
-        response.setDueAt(task.getDueAt() != null ? task.getDueAt().format(formatter) : null);
+        response.setDueAt(task.getDueAt().format(formatter));
         return response;
     }
 

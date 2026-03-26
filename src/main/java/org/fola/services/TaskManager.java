@@ -23,12 +23,11 @@ public class TaskManager {
     TaskRepository taskRepository;
 
     public TaskResponse createTask(CreateTaskRequest createTaskRequest){
-        //if(createTaskRequest.getTitle().trim().isEmpty()) throw new TaskTitleIsBlankException("Title is blank!");
+        if(createTaskRequest.getTitle().trim().isEmpty()) throw new TaskTitleIsBlankException("Title is blank!");
         Task task = Mapper.map(createTaskRequest);
-        task.setTitle(createTaskRequest.getTitle());
         System.out.println(createTaskRequest);
         System.out.println(task);
-        //checkTaskExists(task);
+        checkTaskExists(task);
         taskRepository.save(task);
         TaskResponse taskResponse = Mapper.map(task);
         System.out.println(taskResponse);
